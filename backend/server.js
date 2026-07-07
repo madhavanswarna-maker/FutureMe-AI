@@ -1,37 +1,27 @@
 const express = require("express");
-const mysql = require("mysql2");
 const cors = require("cors");
+
+// Database Connection
+const db = require("./config/db");
+
+// Routes
+const userRoutes = require("./routes/userRoutes");
 
 const app = express();
 
+// Middleware
 app.use(cors());
 app.use(express.json());
 
-// Database Connection
-const db = mysql.createConnection({
-    host: "localhost",
-    user: "root",
-    password: "Swarna@123",
-    database: "futureme_db"
-});
-
-// Connect Database
-db.connect((err) => {
-    if (err) {
-        console.log("Database Connection Failed!");
-        console.log(err);
-        return;
-    }
-
-    console.log("Database Connected Successfully!");
-});
+// Routes
+app.use("/api/users", userRoutes);
 
 // Home Route
 app.get("/", (req, res) => {
-    res.send("FutureMe AI Backend Running Successfully");
+    res.send("🚀 FutureMe AI Backend Running Successfully");
 });
 
-// Analyze Route
+// Career Analysis Route
 app.post("/analyze", (req, res) => {
 
     const {
@@ -69,7 +59,7 @@ app.post("/analyze", (req, res) => {
         placement,
         score
     )
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
 
     db.query(
@@ -112,9 +102,13 @@ app.post("/analyze", (req, res) => {
 });
 
 // Start Server
-app.listen(5000, () => {
-    console.log("==================================");
-    console.log("FutureMe AI Server Started");
-    console.log("http://localhost:5000");
-    console.log("==================================");
+const PORT = 5000;
+
+app.listen(PORT, () => {
+
+    console.log("======================================");
+    console.log("🚀 FutureMe AI Server Started");
+    console.log(`🌐 http://localhost:${PORT}`);
+    console.log("======================================");
+
 });
